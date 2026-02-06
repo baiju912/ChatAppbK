@@ -19,19 +19,31 @@ const NavBar = () => {
   }, []);
 
   return (
-    <nav className="bg-primary px-6 py-3 shadow-md">
-      <div className="flex items-center justify-between max-w-7xl mx-auto">
+    <nav className="sticky top-0 z-50 bg-base-100/80 backdrop-blur border-b border-base-300">
+      <div className="navbar max-w-7xl mx-auto px-4">
+        
         {/* Logo */}
-        <h1 className="text-2xl font-extrabold tracking-wide cursor-pointer">
-          Data-Transfer
-        </h1>
+        <div className="flex-1">
+          <h1
+            onClick={() => navigate("/")}
+            className="text-2xl font-bold tracking-tight cursor-pointer hover:text-primary transition"
+          >
+            Chatly
+          </h1>
+        </div>
 
         {/* Links */}
-        <div className="hidden md:flex gap-6 text-sm font-medium">
-          <span className="cursor-pointer hover:text-secondary transition">
+        <div className="hidden md:flex gap-6 mr-6 text-sm font-medium">
+          <span
+            onClick={() => navigate("/")}
+            className="cursor-pointer hover:text-primary transition"
+          >
             Home
           </span>
-          <span className="cursor-pointer hover:text-secondary transition">
+          <span
+            onClick={() => navigate("/about")}
+            className="cursor-pointer hover:text-primary transition"
+          >
             About
           </span>
         </div>
@@ -39,7 +51,7 @@ const NavBar = () => {
         {/* Actions */}
         <div className="flex items-center gap-3">
           <button
-            className="btn btn-secondary btn-sm px-5"
+            className="btn btn-primary btn-sm px-5"
             onClick={() => navigate("/login")}
           >
             Login
